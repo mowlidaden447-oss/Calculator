@@ -5,7 +5,7 @@ import os
 # Add src directory to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from calculator import add, subtract, multiply, divide, is_even, factorial
+from calculator import add, subtract, multiply, divide, is_even, factorial, power
 
 class TestCalculator(unittest.TestCase):
     
@@ -62,6 +62,18 @@ class TestCalculator(unittest.TestCase):
         """Test factorial with negative number raises ValueError."""
         with self.assertRaises(ValueError):
             factorial(-1)
+    
+    def test_power(self):
+        """Test power function."""
+        self.assertEqual(power(2, 3), 8)
+        self.assertEqual(power(5, 2), 25)
+        self.assertEqual(power(3, 0), 1)
+        self.assertEqual(power(10, 1), 10)
+    
+    def test_power_negative_exponent(self):
+        """Test power with negative exponent raises ValueError."""
+        with self.assertRaises(ValueError):
+            power(2, -1)
 
 if __name__ == '__main__':
     unittest.main()

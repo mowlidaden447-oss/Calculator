@@ -1,5 +1,6 @@
 def add(a, b):
     """Add two numbers."""
+    # This is a test comment to trigger GitHub Actions
     return a + b
 
 def subtract(a, b):
@@ -27,3 +28,14 @@ def factorial(n):
     if n == 0 or n == 1:
         return 1
     return n * factorial(n - 1)
+
+def power(base, exponent):
+    """Calculate base raised to the power of exponent."""
+    if exponent < 0:
+        raise ValueError("Negative exponents not supported")
+    if exponent == 0:
+        return 1
+    result = 1
+    for _ in range(exponent):
+        result *= base
+    return result
