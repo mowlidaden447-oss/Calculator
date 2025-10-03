@@ -1,0 +1,2 @@
+# No external dependencies needed for this simple project
+# All functions use only Python standard library
