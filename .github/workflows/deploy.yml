@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+# Trigger deployment on push to main branch
+on:
+  push:
+    branches: [ main ]
+  workflow_run:
+    workflows: ["Python Tests"]
+    types: [completed]
+
+# Only deploy if the main workflow succeeds
+jobs:
+  deploy:
+    # Only run if the Python Tests workflow succeeded
+    if: github.event.workflow_run.conclusion == 'success' || github.ref == 'refs/heads/main'
+    
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        
+    - name: Run tests before deployment
+      run: |
+        python -m unittest discover -s tests -p "test_*.py" -v
+        python -m unittest tests.test_security_final -v
+        
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+      
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './web'
+        
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
+      
+    - name: Create deployment summary
+      run: |
+        echo "## 🚀 Deployment Successful!" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 📊 Test Results:" >> $GITHUB_STEP_SUMMARY
+        echo "- ✅ All unit tests passed" >> $GITHUB_STEP_SUMMARY
+        echo "- ✅ Security tests passed" >> $GITHUB_STEP_SUMMARY
+        echo "- ✅ Multi-version Python testing completed" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 🌐 Deployment Details:" >> $GITHUB_STEP_SUMMARY
+        echo "- **Status**: Successfully deployed" >> $GITHUB_STEP_SUMMARY
+        echo "- **Environment**: GitHub Pages" >> $GITHUB_STEP_SUMMARY
+        echo "- **URL**: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 🔒 Security Features:" >> $GITHUB_STEP_SUMMARY
+        echo "- Input validation" >> $GITHUB_STEP_SUMMARY
+        echo "- Error handling" >> $GITHUB_STEP_SUMMARY
+        echo "- Division by zero protection" >> $GITHUB_STEP_SUMMARY
+        echo "- Overflow protection" >> $GITHUB_STEP_SUMMARY

@@ -2,6 +2,10 @@
 pytest>=7.0.0
 pytest-cov>=4.0.0
 
+# Security testing tools
+bandit>=1.7.0
+safety>=2.0.0
+
 # Code quality tools (optional)
 flake8>=5.0.0
 black>=22.0.0

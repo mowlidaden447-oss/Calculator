@@ -87,3 +87,29 @@ The test suite covers:
 - **Both unittest and pytest execution**
 - **Ubuntu environment** for consistent results
 - **Real-time feedback** on code changes
+- **Automatic deployment** to GitHub Pages when tests pass
+- **Security scanning** with Bandit and Safety
+- **Web interface** with live calculator demo
+
+## 🚀 Deployment
+
+### Automatic Deployment
+The application is automatically deployed to GitHub Pages when:
+- ✅ All tests pass
+- ✅ Security tests pass
+- ✅ Code is pushed to main branch
+
+### Live Demo
+- **Web Interface**: https://your-username.github.io/your-repo-name
+- **API Endpoints**: Available for programmatic access
+- **Real-time Updates**: Deploys automatically on successful tests
+
+### Local Development
+```bash
+# Run local web server
+cd web
+python server.py
+
+# Or open static files
+open web/index.html
+```
